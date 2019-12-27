@@ -30,3 +30,7 @@ The key has to be in one of these formats:
 * `id:<plotid>` - Selects the entitiy with the specified `plotid`
 * `#:<type>-<n>` - Selects the n-th object of type. Type can bei `i` for indicators, `o` for observers or `d` for datas
 * `r:<regex>` - A regular expression matching the label of one or more objects
+
+## Additional Plotting Attributes
+`plotaspectratio`
+Global aspect ratio can be set on the scheme applying to all figures. Individual aspect ratios for specific figures can be overriden though by setting `plotaspectratio` on a object. It needs to be applied to a plot master object. It will not hae an effect when applied to a slave object.
