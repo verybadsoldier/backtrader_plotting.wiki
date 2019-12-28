@@ -1,0 +1,1 @@
+Each `Analyzer` is tied to exactly one `Strategy`. Upon a startup an instance of every analyzer class will be added to the current strategy.
