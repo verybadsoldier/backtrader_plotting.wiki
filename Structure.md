@@ -1,1 +1,1 @@
-Each `Analyzer` is tied to exactly one `Strategy`. Upon a startup an instance of every analyzer class will be added to the current strategy.
+Analyzers and observers are added globally to the `cerebro` object. Upon startup an instance of each is injected to every strategy and runs within the strategy's context.
