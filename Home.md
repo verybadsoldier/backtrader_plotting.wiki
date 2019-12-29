@@ -1,5 +1,26 @@
 Welcome to the backtrader_plotting wiki!
 
+## Plotting Options
+
+Available Options:
+Lots of `backtrader`'s built-in options are supported. A (probably incomplete) list:
+* `subplot`
+* `plotmaster`
+* `plotname`
+* `plot`/ `plotskip`
+* ~~`plotabove`~~ - not supported. Please use `plotorder` instead.
+* `plothlines`
+* `plotyhlines`
+* `plotyticks`
+
+Addition Parameters:
+`backtrader_plotting` also features some extra plotting parameters:
+* `plotid` - assigns an identifier to a plot object. Used to reference it in the late plot configuration.
+* `plottab` - name of a tab this object should be plotted to. Allows to define custom tabs. If not provided then objects will be plotted by category (`Datas` or `Indicators`). Only allowed for data and indicator object. Does only apply for plot master objects.
+* `plotaspectratio` - assigns a custom aspect ratio
+* `plotorder` - an integer defining the order of the objects inside a tab. All objects default to `0`. Can only be used on data masters. Objects are ordered with smaller numbers first.
+
+
 ## Labels
 Every plottable glyph will have a lable which consits of these parts:
 
