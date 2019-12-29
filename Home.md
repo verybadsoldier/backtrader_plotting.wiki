@@ -1,5 +1,13 @@
 Welcome to the backtrader_plotting wiki!
 
+## Bokeh Options ##
+The class `Bokeh` accepts the following options:
+* `scheme` - a scheme object for rendering
+* `filename` - output filename
+* `plotconfig` - a Python dictionary with individual plot options as described below
+* `inmemory` - do not actually write an output file (plotted objects are returned by the call to `cerebro.run`)
+* `tabs` - the tab mode. Available modes `single` and `multi`. In `single` mode all datas and indicators will be placed in one tabe titled  `Plots`. In `multi` mode they will go into individual tabs titled `Datas` and `Indicators`. Nevertheless tab group can still be modified using option `plottab`
+
 ## Plotting Options
 
 Available Options:
