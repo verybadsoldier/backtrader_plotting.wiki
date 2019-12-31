@@ -1,17 +1,23 @@
 Welcome to the backtrader_plotting wiki!
 
 ## Bokeh Options ##
-The class `Bokeh` accepts the following options:
+The class `Bokeh` accepts the following special options:
 * `scheme` - a scheme object for rendering
 * `filename` - output filename
 * `plotconfig` - a Python dictionary with individual plot options as described below
 * `output_mode` - one of 'show', 'save' or 'memory'. `memory` will not save to file but return the model. `save` will save the model to disk. `show` will save the model to disk and automatically launch in browser.
 * `tabs` - the tab mode. Available modes `single` and `multi`. In `single` mode all datas and indicators will be placed in one tabe titled  `Plots`. In `multi` mode they will go into individual tabs titled `Datas` and `Indicators`. Nevertheless tab group can still be modified using option `plottab`
 
+All other options will be interpreted as scheme parameters and will be directly forwarded to modify the currently used scheme.
+
+**Example:**
+```
+b = Bokeh(style='line', scheme=Blackly(), output_mode='memory', legend_text_color='#ff0000')
+```
+
 ## Plotting Options
 
-Available Options:
-Lots of `backtrader`'s built-in options are supported. A (probably incomplete) list:
+Available Options: Lots of `backtrader`'s built-in options are supported. A (probably incomplete) list:
 * `subplot`
 * `plotmaster`
 * `plotname`
@@ -28,20 +34,8 @@ Addition Parameters:
 * `plotaspectratio` - assigns a custom aspect ratio
 * `plotorder` - an integer defining the order of the objects inside a tab. All objects default to `0`. Can only be used on data masters. Objects are ordered with smaller numbers first.
 
-
-## Labels
-Every plottable glyph will have a lable which consits of these parts:
-
-`{label} ({parameters}) @{datas}`
-
-`label`- Either the classname or the `plotname` if provided
-
-`parameters` - a stringified list of the object parameters
-
-`datas` - a list of all datas this object works on
-
 ## Plot Configuration
-When using `backrader_plotting` then plotting configuration can be done totally separately from strategy configuration. The plotting can be configured in the code after the backtest finished running like this:
+Normally in `backtader` the plotting configuration is done inside the strategy code to apply plotting options directly to your python objects. When using `backrader_plotting` then plotting configuration can be done separated from the strategy code. The plotting can be configured in the code after the backtest finished running like this:
 
 ```
     plotconfig = {
@@ -59,7 +53,3 @@ The key has to be in one of these formats:
 * `id:<plotid>` - Selects the entitiy with the specified `plotid`
 * `#:<type>-<n>` - Selects the n-th object of type. Type can bei `i` for indicators, `o` for observers or `d` for datas
 * `r:<regex>` - A regular expression matching the label of one or more objects
-
-## Additional Plotting Attributes
-`plotaspectratio`
-Global aspect ratio can be set on the scheme applying to all figures. Individual aspect ratios for specific figures can be overriden though by setting `plotaspectratio` on a object. It needs to be applied to a plot master object. It will not hae an effect when applied to a slave object.
