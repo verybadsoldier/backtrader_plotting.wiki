@@ -6,7 +6,7 @@ The class `Bokeh` accepts the following special options:
 * `filename` - output filename
 * `plotconfig` - a Python dictionary with individual plot options as described below
 * `output_mode` - one of 'show', 'save' or 'memory'. `memory` will not save to file but return the model. `save` will save the model to disk. `show` will save the model to disk and automatically launch in browser.
-* `tabs` - the tab mode. Available modes `single` and `multi`. In `single` mode all datas and indicators will be placed in one tabe titled  `Plots`. In `multi` mode they will go into individual tabs titled `Datas` and `Indicators`. Nevertheless tab group can still be modified using option `plottab`
+
 
 All other options will be interpreted as scheme parameters and will be directly forwarded to modify the currently used scheme.
 
@@ -14,6 +14,23 @@ All other options will be interpreted as scheme parameters and will be directly 
 ```
 b = Bokeh(style='line', scheme=Blackly(), output_mode='memory', legend_text_color='#ff0000')
 ```
+
+## Scheme Options
+Scheme options change the way the resulting web pages are rendered. These include style option (like the color and background) but also structural options (like will tabs be automatically used).
+These options are part of the scheme in use (e.g. `Blackly` or `Tradimo`). Individual options can also be passed as parameters to the `Bokeh` object.
+
+Structural Options:
+* `hover_config` - controls a comma separated list of strings that control which data is shown in the hover tooltips. Please refer to the hover tooltip section for details.
+* `tabs` - the tab mode. Available modes are `single` and `multi`. In `single` mode all datas and indicators will be placed in one tab titled  `Plots`. In `multi` mode they will go into individual tabs titled `Datas` and `Indicators`. Nevertheless tab group can still be modified using option `plottab`
+* `show_headline` - Places a headline on top of the result page
+
+## Hover Tooltips
+By default all data lines in a figure are also placed in the corresponding hover tooltip. More data lines can be added using the scheme option `hover_tooltip_config`. It consists of a comma separated list of 2-character strings. Each character has to be one of:
+* `d`- data feed
+* `i` - indicator
+* `o` - observer
+
+It configures which types should be added to which other types. The first character is the input type and the second character the target type. So `di` would mean: Place tooltip lines of all data feeds in the charts of all indicator figures. You can have multiple of those rules separated by commas. Example `dd,id,do`. This would place all data feed lines to all other data feeds, would place all indicator lines to all data feeds and all data feeds to all observers.
 
 ## Plotting Options
 
