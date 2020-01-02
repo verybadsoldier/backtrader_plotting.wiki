@@ -54,7 +54,7 @@ Addition Parameters:
 ## Plot Configuration
 Normally in `backtader` the plotting configuration is done inside the strategy code to apply plotting options directly to your python objects. When using `backrader_plotting` then plotting configuration can be done separated from the strategy code. The plotting can be configured in the code after the backtest finished running like this:
 
-```
+```python
     plotconfig = {
         'id:ind#0': dict(
             subplot=True,
@@ -70,3 +70,49 @@ The key has to be in one of these formats:
 * `id:<plotid>` - Selects the entitiy with the specified `plotid`
 * `#:<type>-<n>` - Selects the n-th object of type. Type can bei `i` for indicators, `o` for observers or `d` for datas
 * `r:<regex>` - A regular expression matching the label of one or more objects
+
+## Optimization Browser
+The `OptBrowser` will start a web server to run an interactive web app to browse optimization results.
+
+**Example:**
+```python
+result = cerebro.run(optreturn=True)
+
+b = Bokeh(style='bar', scheme=Tradimo())
+browser = OptBrowser(b, result)
+browser.start()
+```
+
+After running this open a web browser to your local address http://localhost. You will be presented a list of optimization results and a plot of the currently selected result. When clicking another result in the list a new plot will be loaded which takes some seconds (no busy indicator yet).
+
+### User Columns
+Custom-defined columns can be added to the result list to show special properties of interest from the results. To use it pass a `dict` where they keys are labels for the column and the value is a callable which expects a single optimization result to calculate a property from.
+
+**Example:**
+```python
+def get_pnl_gross(strats):
+    a = strats[0].analyzers.tradeanalyzer.get_analysis()
+    return a.pnl.gross.total if 'pnl' in a else 0
+
+b = Bokeh(style='bar', scheme=Tradimo())
+browser = OptBrowser(b, result, usercolumns=dict(pnl=get_pnl_gross), sortcolumn='pnl', sortasc=False)
+browser.start()
+```
+
+### Ordered Results
+When dealing with a huge set of optimization results then the number of displayed results can be limited by using the parameter `num_result_limit`.
+Also the list of results can be sorted by column by providing the parameter `sortcolumn` with a name of a column. Parameter `sortasc` control if sorting will be ascending or descending.
+
+**Example:**
+```python
+def df(optresults):
+    a = [x.analyzers.tradeanalyzer.get_analysis() for x in optresults]
+    return sum([x.pnl.gross.total if 'pnl' in x else 0 for x in a])
+
+usercolumns = {'Profit & Loss': df}
+
+b = Bokeh(style='bar', scheme=Tradimo())
+browser = OptBrowser(b, optres, usercolumns=usercolumns, sortcolumn='Profit & Loss', sortasc=False)
+
+browser.start()
+```
