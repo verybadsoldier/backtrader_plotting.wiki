@@ -34,7 +34,7 @@ It configures which types should be added to which other types. The first charac
 
 ## Plotting Options
 
-Available Options: Lots of `backtrader`'s built-in options are supported. A (probably incomplete) list:
+Available options: Lots of `backtrader`'s built-in options are supported. A (probably incomplete) list:
 * `subplot`
 * `plotmaster`
 * `plotname`
@@ -44,12 +44,20 @@ Available Options: Lots of `backtrader`'s built-in options are supported. A (pro
 * `plotyhlines`
 * `plotyticks`
 
-Addition Parameters:
+Additional Parameters:
 `backtrader_plotting` also features some extra plotting parameters:
 * `plotid` - assigns an identifier to a plot object. Used to reference it in the late plot configuration.
 * `plottab` - name of a tab this object should be plotted to. Allows to define custom tabs. If not provided then objects will be plotted by category (`Datas` or `Indicators`). Only allowed for data and indicator object. Does only apply for plot master objects.
 * `plotaspectratio` - assigns a custom aspect ratio
 * `plotorder` - an integer defining the order of the objects inside a tab. All objects default to `0`. Can only be used on data masters. Objects are ordered with smaller numbers first.
+
+*NOTE:*
+Those additional parameters are not known to vanilla `backtrader` so when using them regularly in constructor calls will lead to errors about unknown parameters. So either use my backtrader fork (which knows about the additional parameters and won't complain) or set the parameters manually after creating the object like so:
+
+```
+ind = bt.indicators.EMA(40)
+ind.plotinfo.plotid = 'myema'
+```
 
 ## Plot Configuration
 Normally in `backtader` the plotting configuration is done inside the strategy code to apply plotting options directly to your python objects. When using `backrader_plotting` then plotting configuration can be done separated from the strategy code. The plotting can be configured in the code after the backtest finished running like this:
