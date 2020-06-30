@@ -127,5 +127,7 @@ browser.start()
 
 # Trading Domains
 Trading domains are basically used to group entities that belong together to plot them together on one page. A trading domain is a single string. All entities having an identical string belong to the same trading domain.
+
 Per default each data feed creates one trading domain which is derived from its `_name` attribute. All entities that are based on this data (like e.g. indiators) will inherit the trading domain of that data. So by default each data and its corresponding indicators and others entities do form a separate trading domain.
-Trading domain values can be manually overridden though to change the automtically created grouping. This is done by passing the parameter `tradingdomain
+
+Trading domain values can be manually overridden though to change the automtically created grouping. This is done by passing the parameter `tradingdomain` to the initializer of an entity.
