@@ -133,6 +133,8 @@ Per default each data feed creates one trading domain which is derived from its 
 Trading domain values can be manually overridden though to change the automtically created grouping. This is done by passing the parameter `tradingdomain` to the initializer of an entity.
 
 # Live Plotting
-To use live plotting you need the `backtrader` package with a custom modification which extends `backtrader` with an extended interface that allows to retrieve accurate real-time data.
+To use live plotting you need the `backtrader` package with a custom modification which extends `backtrader` with an interface that allows to retrieve accurate real-time data.
 To enable that you have to merge this commit into your `backtrader`:
 https://github.com/verybadsoldier/backtrader/commit/794a7eca5c0335e8b8f4d0d39561fb3af4c4f1b5
+
+This might be a bit inconvenient but it was done intentionally that way as it assures precise data processing in live mode.
